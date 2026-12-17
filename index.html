@@ -3,24 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CJ Tutoring | Maths, English, physics and software engineering tutoring in Sydney</title>
-<meta name="description" content="One-on-one tutoring in maths, English, physics and software engineering for primary and high school students, plus study skills workshops for groups. Based in Sydney.">
-<meta name="theme-color" content="#f1f5f8">
-<meta property="og:title" content="CJ Tutoring">
-<meta property="og:description" content="Learn the subject. Learn how to study it. One-on-one tutoring and study skills workshops, based in Sydney.">
+<title>Sandcastle Tutoring | One-on-one high school tutoring, Sydney North Shore and Hills</title>
+<meta name="description" content="One-on-one tutoring for Years 7 to 12 in English, Maths, Chemistry, Physics and Software Engineering. Run by Seth and Caitlin across Sydney's North Shore and Hills.">
+<meta name="theme-color" content="#fafcfc">
+<meta property="og:title" content="Sandcastle Tutoring">
+<meta property="og:description" content="One-on-one high school tutoring with Seth and Caitlin, across Sydney's North Shore and Hills.">
 <meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: "Young Serif";
+    src: url("assets/fonts/young-serif-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Figtree";
+    src: url("assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
-    --paper: #f1f5f8;
-    --grid: #dbe4ea;
-    --sheet: #ffffff;
-    --ink: #12203a;
-    --muted: #46566d;
-    --pen: #2447c8;
-    --red: #c9302c;
-    --rule: #b9c7d3;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bg: #fafcfc;
+    --sky: #e6f1f4;
+    --ink: #0d2b36;
+    --muted: #43606b;
+    --sea: #0f6a7b;
+    --sea-dark: #0b5361;
+    --sand: #f1c65b;
+    --rule: #c3d6dc;
+    --serif: "Young Serif", Georgia, "Times New Roman", serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -33,35 +50,32 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--ink);
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background: var(--bg);
   }
 
-  a { color: var(--pen); }
+  a { color: var(--sea-dark); }
   a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--pen);
+    outline: 3px solid var(--sea);
     outline-offset: 3px;
     border-radius: 3px;
   }
 
-  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  .wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
 
   h1, h2, h3 {
     font-family: var(--serif);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.12;
     margin: 0;
+    text-wrap: balance;
   }
-  h1, h2 { text-wrap: balance; }
-  h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); }
-  h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
-  h3 { font-size: 1.5rem; line-height: 1.2; }
+  h1 { font-size: clamp(2.6rem, 6.6vw, 4.5rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+  h3 { font-size: 1.6rem; }
   p { margin: 0; }
-  .measure { max-width: 38rem; }
+  .measure { max-width: 36rem; }
+  .intro { margin-top: 0.75rem; color: var(--muted); }
 
   /* Placeholders to fill in before publishing. Search the files for TODO. */
   .todo {
@@ -69,152 +83,126 @@
     outline: 2px dashed #b08900;
     outline-offset: 1px;
     color: #4a3a00;
-    font-style: normal;
   }
-
-  /* Header */
-  header { padding-block: 1.25rem; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-  header nav { display: flex; gap: 1.5rem; align-items: center; }
-  header nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
-  header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 38rem) { header nav a:not(.btn) { display: none; } }
 
   /* Buttons */
   .btn {
     display: inline-block;
-    padding: 0.75rem 1.35rem;
+    padding: 0.75rem 1.4rem;
     border-radius: 6px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
-    border: 2px solid var(--pen);
-    background: var(--pen);
+    border: 2px solid var(--sea);
+    background: var(--sea);
     color: #fff;
   }
-  .btn:hover { background: #1b39a0; border-color: #1b39a0; }
-  .btn.quiet { background: transparent; color: var(--pen); }
-  .btn.quiet:hover { background: rgba(36, 71, 200, 0.08); }
-  .btn.light { background: #fff; border-color: #fff; color: var(--ink); }
-  .btn.light:hover { background: #e6edf5; border-color: #e6edf5; }
-  .btn.ghost-light { background: transparent; border-color: #fff; color: #fff; }
-  .btn.ghost-light:hover { background: rgba(255, 255, 255, 0.12); }
+  .btn:hover { background: var(--sea-dark); border-color: var(--sea-dark); }
+  .btn.quiet { background: transparent; color: var(--sea-dark); }
+  .btn.quiet:hover { background: rgba(15, 106, 123, 0.09); }
+  .btn.sand { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+  .btn.sand:hover { background: #f7d77f; border-color: #f7d77f; }
+  .btn.outline-light { background: transparent; border-color: #fff; color: #fff; }
+  .btn.outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* Header */
+  header { padding-block: 1.25rem; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  @media (max-width: 24rem) { .brand { font-size: 1.15rem; } }
+  header nav { display: flex; gap: 1.6rem; align-items: center; }
+  header nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; }
+  header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 44rem) { header nav a:not(.btn) { display: none; } }
+
+  /* Photo and image slots. Drop a file with the named filename into /images and it replaces the placeholder. */
+  .slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    background: #d7e8ed;
+    border: 2px dashed #7aa3af;
+    border-radius: 6px;
+    overflow: hidden;
+    color: #2c4a55;
+    font-size: 0.95rem;
+  }
+  .slot:has(img) { border-color: transparent; }
+  .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot.wide { aspect-ratio: 4 / 3; }
+  .slot.portrait { aspect-ratio: 4 / 3; }
+  .slot.results { aspect-ratio: 16 / 9; }
 
   /* Hero */
-  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); }
-  .hero .wrap { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 58rem) { .hero .wrap { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
-  .hero p.lede { margin-top: 1.5rem; font-size: 1.2rem; color: var(--muted); }
-  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-  /* The marking sheet */
-  .sheet {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--red);
-    box-shadow: 0 1px 0 var(--rule), 0 12px 24px -16px rgba(18, 32, 58, 0.35);
-    padding: 1.5rem 1.5rem 1.25rem 1.75rem;
-    transform: rotate(0.6deg);
-  }
-  @media (max-width: 58rem) { .sheet { transform: none; } }
-  .sheet h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
-  .sheet .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
-  .sheet ul { list-style: none; margin: 0; padding: 0; }
-  .sheet li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
-  }
-  .sheet .subject { font-weight: 600; }
-  .sheet .detail { grid-column: 1; color: var(--muted); font-size: 0.95rem; }
-  .sheet .mark {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 700;
-    font-size: 1.9rem;
-    color: var(--red);
-    line-height: 1;
-    padding: 0.2em 0.5em;
-    position: relative;
-    transform: rotate(-3deg);
-    white-space: nowrap;
-  }
-  .sheet .mark.circled::after {
-    content: "";
-    position: absolute;
-    inset: -0.1em -0.1em;
-    border: 2px solid var(--red);
-    border-radius: 52% 48% 55% 45% / 55% 50% 50% 45%;
-    transform: rotate(2deg);
-  }
+  .hero { padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5.5rem); }
+  .hero .wrap { display: grid; gap: 2.75rem; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 58rem) { .hero .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
+  .hero .lede { margin-top: 1.4rem; font-size: 1.2rem; color: var(--muted); }
+  .hero .actions { margin-top: 1.9rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   /* Sections */
   section.block { padding-block: clamp(3rem, 7vw, 5rem); }
-  section.block > .wrap > h2 { margin-bottom: 0.75rem; }
-  section.block > .wrap > p.intro { color: var(--muted); }
+  section.tint { background: var(--sky); }
 
-  /* Subject list */
-  .subjects { list-style: none; margin: 2.25rem 0 0; padding: 0; border-top: 2px solid var(--ink); background: rgba(255, 255, 255, 0.72); }
-  .subjects li {
-    display: grid;
-    gap: 0.4rem 2rem;
-    grid-template-columns: 1fr;
-    padding: 1.4rem 0.25rem;
-    border-bottom: 1px solid var(--rule);
+  /* Tutors */
+  .tutors { display: grid; gap: 2.5rem; grid-template-columns: 1fr; margin-top: 2.25rem; }
+  @media (min-width: 52rem) { .tutors { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+  .tutor h3 { margin-top: 1.25rem; }
+  .tutor .teaches { margin-top: 0.4rem; font-weight: 600; }
+  .tutor .bio { margin-top: 0.7rem; color: var(--muted); }
+  .atar { margin-top: 1.4rem; display: flex; align-items: baseline; gap: 0.9rem; }
+  .atar .label { font-weight: 700; }
+  .atar .num { font-family: var(--serif); font-size: 2.8rem; line-height: 1; padding-inline: 0.2em; border-bottom: 6px solid var(--sand); }
+  .tutor .results { margin-top: 0.9rem; }
+  .tutor .caption { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+
+  /* Subjects */
+  .subjects { margin: 2rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .subjects div { display: grid; gap: 0.15rem 2rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 40rem) { .subjects div { grid-template-columns: 15rem 1fr; } }
+  .subjects dt { font-family: var(--serif); font-size: 1.3rem; }
+  .subjects dd { margin: 0; color: var(--muted); }
+
+  /* How we work */
+  .how { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 2rem; }
+  @media (min-width: 52rem) { .how { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .how > div { border-top: 5px solid var(--sand); padding-top: 1rem; }
+  .how h3 { font-size: 1.35rem; }
+  .how p { margin-top: 0.5rem; color: var(--muted); }
+  .how-note { margin-top: 1.5rem; }
+
+  /* Testimonials */
+  .quotes { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 2rem; }
+  @media (min-width: 52rem) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+  .quotes figure { margin: 0; background: #fff; padding: 1.5rem; border-left: 5px solid var(--sea); border-radius: 0 6px 6px 0; }
+  .quotes blockquote { margin: 0; font-size: 1.05rem; }
+  .quotes figcaption { margin-top: 1rem; font-weight: 700; font-size: 0.95rem; }
+
+  /* Contact, with a castle wall along the top edge */
+  .contact { position: relative; background: var(--ink); color: #fff; margin-top: 20px; padding-block: clamp(3rem, 7vw, 4.5rem) 0; }
+  .contact::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -20px; height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='20' viewBox='0 0 56 20'%3E%3Cpath fill='%230d2b36' d='M0 20V0h28v10h28v10z'/%3E%3C/svg%3E") repeat-x left bottom;
   }
-  @media (min-width: 46rem) { .subjects li { grid-template-columns: 15rem 1fr; padding-inline: 1rem; } }
-  .subjects p { color: var(--muted); max-width: 40rem; }
-
-  /* Workshops */
-  .workshops { background: var(--ink); color: #fff; }
-  .workshops .wrap { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 58rem) { .workshops .wrap { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
-  .workshops p { color: #d5deea; }
-  .workshops p + p { margin-top: 1rem; }
-  .workshops ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,0.35); }
-  .workshops li { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.35); }
-  .workshops li strong { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.15rem; }
-  .workshops li span { color: #d5deea; }
-  .workshops .actions { margin-top: 1.75rem; }
-
-  /* Session facts */
-  dl.facts { margin: 2.25rem 0 0; display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--ink); background: rgba(255,255,255,0.72); }
-  dl.facts div { display: grid; gap: 0.2rem 2rem; padding: 1.1rem 0.25rem; border-bottom: 1px solid var(--rule); }
-  @media (min-width: 46rem) { dl.facts div { grid-template-columns: 15rem 1fr; padding-inline: 1rem; } }
-  dl.facts dt { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; }
-  dl.facts dd { margin: 0; color: var(--muted); }
-
-  /* About */
-  .about .wrap { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-  @media (min-width: 58rem) { .about .wrap { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
-  .about p + p { margin-top: 1rem; }
-  .about .body { max-width: 38rem; }
-
-  /* Contact */
-  .contact { background: var(--sheet); border-top: 3px solid var(--ink); }
-  .contact .actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .contact .direct { margin-top: 1.5rem; color: var(--muted); }
-  .contact .direct a { color: var(--ink); font-weight: 600; }
-
-  footer { padding-block: 1.75rem; font-size: 0.95rem; color: var(--muted); background: var(--sheet); border-top: 1px solid var(--rule); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+  .contact p { color: #d3e3e8; }
+  .contact .actions { margin-top: 1.7rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .contact .direct { margin-top: 1.4rem; }
+  footer { margin-top: clamp(2.5rem, 6vw, 4rem); padding-block: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 0.95rem; color: #bcd2d9; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">CJ Tutoring</a>
+    <a class="brand" href="#top">Sandcastle Tutoring</a>
     <nav aria-label="Main">
-      <a href="#teach">What I teach</a>
-      <a href="#workshops">Workshops</a>
-      <a href="#about">About</a>
+      <a href="#tutors">Tutors</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#testimonials">Testimonials</a>
       <a class="btn" href="#enquire">Enquire</a>
     </nav>
   </div>
@@ -225,132 +213,135 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Learn the subject. Learn how to study it.</h1>
-        <p class="lede measure">One-on-one tutoring in maths, English, physics and software engineering for primary and high school students, plus study skills workshops for groups. Based in Sydney.</p>
+        <h1>Your tutor knows your name.</h1>
+        <p class="lede measure">Sandcastle Tutoring is one-on-one tutoring for Years 7 to 12, run by Seth and Caitlin across Sydney's North Shore and Hills. We teach from our own resources and take the time to know each student.</p>
         <div class="actions">
           <a class="btn" href="#enquire">Send an enquiry</a>
-          <a class="btn quiet" href="#teach">See what I teach</a>
+          <a class="btn quiet" href="#tutors">Meet Seth and Caitlin</a>
         </div>
       </div>
-
-      <aside class="sheet" aria-labelledby="results-heading">
-        <h2 id="results-heading">My results</h2>
-        <p class="sub"><span class="todo">TODO: year you sat the HSC</span></p>
-        <ul>
-          <li>
-            <span class="subject">Software Engineering</span>
-            <span class="detail">HSC, accelerated in Year 11</span>
-            <span class="mark circled">Band 6</span>
-          </li>
-          <li>
-            <span class="subject">Mathematics</span>
-            <span class="detail todo">TODO: course name</span>
-            <span class="mark todo">TODO</span>
-          </li>
-          <li>
-            <span class="subject">English</span>
-            <span class="detail todo">TODO: course name</span>
-            <span class="mark todo">TODO</span>
-          </li>
-          <li>
-            <span class="subject">Physics</span>
-            <span class="detail todo">TODO: course name</span>
-            <span class="mark todo">TODO</span>
-          </li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section class="block" id="teach">
-    <div class="wrap">
-      <h2>What I teach</h2>
-      <p class="intro measure">Every student starts with a session plan built around where they are now, not a fixed worksheet pack.</p>
-      <ul class="subjects">
-        <li>
-          <h3>Maths</h3>
-          <p>Primary through high school. We work on the topics the student is stuck on and on the habits that make maths stick, such as checking working and practising from mistakes.</p>
-        </li>
-        <li>
-          <h3>English</h3>
-          <p>Reading, writing and responding to texts, with a focus on planning an answer and explaining your thinking clearly. <span class="todo">TODO: add year levels, for example Years 5 to 10</span></p>
-        </li>
-        <li>
-          <h3>Physics</h3>
-          <p>High school physics, from understanding the concept to applying it in exam-style questions. <span class="todo">TODO: add year levels</span></p>
-        </li>
-        <li>
-          <h3>Software engineering</h3>
-          <p>Programming and the HSC Software Engineering course, taught by someone who sat it and finished in Band 6.</p>
-        </li>
-        <li>
-          <h3>Selective high school entry</h3>
-          <p>Preparation for Year 6 students sitting the selective entry test, with regular practice and a plan for the weeks leading up to it.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block workshops" id="workshops">
-    <div class="wrap">
-      <div>
-        <h2>Study skills workshops</h2>
-        <p style="margin-top:1rem" class="measure">Short workshops for groups of students, usually one or two lessons per student. They suit schools, church and community groups, and parents who want to organise something for a few friends.</p>
-        <p class="measure">The aim is that students leave with a way of studying they can keep using without a tutor.</p>
-        <div class="actions">
-          <a class="btn light" href="#enquire">Ask about a workshop</a>
-        </div>
+      <div class="slot wide">
+        <img src="images/seth-and-caitlin.jpg" alt="Seth and Caitlin, the tutors at Sandcastle Tutoring" onerror="this.remove()">
+        <span class="todo">Photo of Seth and Caitlin together<br>Save as images/seth-and-caitlin.jpg</span>
       </div>
-      <ul>
-        <li><strong>Planning your time</strong><span>Fitting study around other commitments, and deciding what to do first.</span></li>
-        <li><strong>Choosing how to study</strong><span>Matching the method to the subject, rather than rereading notes for everything.</span></li>
-        <li><strong>Testing yourself</strong><span>Using quizzes and practice questions to find gaps before an exam does.</span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="block" id="sessions">
+  <section class="block tint" id="tutors">
     <div class="wrap">
-      <h2>How sessions work</h2>
-      <dl class="facts">
-        <div><dt>Length</dt><dd>1.5 hours per session.</dd></div>
-        <div><dt>Who</dt><dd>One student at a time for tutoring. Groups for workshops.</dd></div>
-        <div><dt>Where</dt><dd class="todo">TODO: in person (which suburbs or venue), online, or both</dd></div>
-        <div><dt>Cost</dt><dd class="todo">TODO: price per session and per workshop, or "ask for a quote"</dd></div>
+      <h2>Meet your tutors</h2>
+      <p class="intro measure">Every student works directly with one of us.</p>
+
+      <div class="tutors">
+        <article class="tutor">
+          <div class="slot portrait">
+            <img src="images/seth.jpg" alt="Seth, tutor at Sandcastle Tutoring" onerror="this.remove()">
+            <span class="todo">Photo of Seth<br>Save as images/seth.jpg</span>
+          </div>
+          <h3>Seth</h3>
+          <p class="teaches"><span class="todo">TODO: subjects Seth teaches</span></p>
+          <p class="bio"><span class="todo">TODO: two or three sentences about Seth, such as where he studies, what he likes about teaching and what students can expect.</span></p>
+          <div class="atar"><span class="label">ATAR</span><span class="num todo">TODO</span></div>
+          <div class="slot results">
+            <img src="images/seth-results.jpg" alt="Seth's HSC results" onerror="this.remove()">
+            <span class="todo">Image of Seth's results<br>Save as images/seth-results.jpg</span>
+          </div>
+          <p class="caption"><span class="todo">TODO: caption, for example HSC results 2025</span></p>
+        </article>
+
+        <article class="tutor">
+          <div class="slot portrait">
+            <img src="images/caitlin.jpg" alt="Caitlin, tutor at Sandcastle Tutoring" onerror="this.remove()">
+            <span class="todo">Photo of Caitlin<br>Save as images/caitlin.jpg</span>
+          </div>
+          <h3>Caitlin</h3>
+          <p class="teaches"><span class="todo">TODO: subjects Caitlin teaches</span></p>
+          <p class="bio"><span class="todo">TODO: two or three sentences about Caitlin, such as where she studies, what she likes about teaching and what students can expect.</span></p>
+          <div class="atar"><span class="label">ATAR</span><span class="num todo">TODO</span></div>
+          <div class="slot results">
+            <img src="images/caitlin-results.jpg" alt="Caitlin's HSC results" onerror="this.remove()">
+            <span class="todo">Image of Caitlin's results<br>Save as images/caitlin-results.jpg</span>
+          </div>
+          <p class="caption"><span class="todo">TODO: caption, for example HSC results 2025</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="subjects">
+    <div class="wrap">
+      <h2>What we teach</h2>
+      <p class="intro">All high school years, Year 7 to 12.</p>
+      <dl class="subjects">
+        <div><dt>English</dt><dd>Advanced and Extension 1</dd></div>
+        <div><dt>Mathematics</dt><dd>Advanced and Extension 1</dd></div>
+        <div><dt>Chemistry</dt><dd>Years 7 to 12</dd></div>
+        <div><dt>Physics</dt><dd>Years 7 to 12</dd></div>
+        <div><dt>Software Engineering</dt><dd>Years 7 to 12, including HSC Software Engineering</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="block about" id="about">
+  <section class="block tint" id="how">
     <div class="wrap">
-      <h2>About me</h2>
-      <div class="body">
-        <p>I'm Andrew, a Sydney tutor. I finished HSC Software Engineering in Band 6 after accelerating it in Year 11, and I've done work experience with Canva's cybersecurity team.</p>
-        <p>I tutor because I enjoy the moment a topic clicks for a student, and because good study habits are worth more than any single mark. <span class="todo">TODO: replace with your own words, and add anything you want parents to know, such as a Working With Children Check number if you have one.</span></p>
+      <h2>How we work</h2>
+      <div class="how">
+        <div>
+          <h3>One tutor, every session</h3>
+          <p>You work with the same tutor each time, so we know what you've covered, where you get stuck and how you like to learn.</p>
+        </div>
+        <div>
+          <h3>Our own resources</h3>
+          <p>Notes, practice questions and worked solutions written by us for the courses we teach.</p>
+        </div>
+        <div>
+          <h3>Close to home</h3>
+          <p>We tutor across Sydney's North Shore and the Hills District.</p>
+        </div>
+      </div>
+      <p class="how-note"><span class="todo">TODO: add whether sessions are in person, online or both, how long a session runs, and your price or "ask for a quote".</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="testimonials">
+    <div class="wrap">
+      <h2>What students and parents say</h2>
+      <div class="quotes">
+        <figure>
+          <blockquote class="todo">TODO: a testimonial in the student's or parent's own words. Get their permission first.</blockquote>
+          <figcaption><span class="todo">TODO: first name, year level</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote class="todo">TODO: a second testimonial.</blockquote>
+          <figcaption><span class="todo">TODO: first name, year level</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote class="todo">TODO: a third testimonial, or delete this card.</blockquote>
+          <figcaption><span class="todo">TODO: first name, year level</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="block contact" id="enquire">
+  <section class="contact" id="enquire">
     <div class="wrap">
-      <h2>Enquire about tutoring or a workshop</h2>
-      <p class="measure" style="margin-top:0.75rem; color:var(--muted)">Tell me the student's year level, the subject and what you'd like to get out of it. I'll reply with the next available times.</p>
+      <h2>Tell us about the student</h2>
+      <p class="measure" style="margin-top:0.75rem">Send the year level, the subjects and your suburb. We'll reply with the tutor who suits best and some available times.</p>
       <div class="actions">
-        <a class="btn" href="mailto:TODO-your-email@example.com?subject=Tutoring%20enquiry">Email me</a>
-        <a class="btn quiet" href="sms:TODO-your-mobile-number">Send a text</a>
+        <a class="btn sand" href="mailto:TODO-your-email@example.com?subject=Tutoring%20enquiry">Email us</a>
+        <a class="btn outline-light" href="sms:TODO-your-mobile-number">Send a text</a>
       </div>
       <p class="direct"><span class="todo">TODO: email address and mobile number, written out so people can copy them</span></p>
     </div>
+    <footer>
+      <div class="wrap">
+        <span>Sandcastle Tutoring, Sydney North Shore and Hills</span>
+        <span>&copy; 2026 Sandcastle Tutoring</span>
+      </div>
+    </footer>
   </section>
 
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>CJ Tutoring, Sydney</span>
-    <span>&copy; 2026 CJ Tutoring</span>
-  </div>
-</footer>
 
 </body>
 </html>
