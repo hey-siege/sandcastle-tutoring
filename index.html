@@ -446,10 +446,11 @@
     </div>
     <p class="intro">Tell us about the student and we'll get back to you, usually within a day.</p>
 
-    <form id="contact-form" action="https://formsubmit.co/caitlin.chung08@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New enquiry from the Sandcastle Tutoring website">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="5b4437df-7a83-40f3-b1e6-58e8afb970c5">
+      <input type="hidden" name="subject" value="New enquiry from the Sandcastle Tutoring website">
+      <input type="hidden" name="from_name" value="Sandcastle Tutoring website">
+      <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="two">
         <label>Your name
@@ -507,12 +508,17 @@
   dialog.querySelector('[data-close-contact]').addEventListener('click', function () { dialog.close(); });
   dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 
+  function showDone() {
+    form.hidden = true; done.hidden = false;
+    status.textContent = '';
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     submit.disabled = true;
     status.classList.remove('error');
     status.textContent = 'Sending...';
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    fetch(form.action, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
       body: new FormData(form)
@@ -526,15 +532,11 @@
       })
       .then(function () {
         form.reset();
-        form.hidden = true; done.hidden = false;
-        status.textContent = '';
+        showDone();
       })
       .catch(function (err) {
         status.classList.add('error');
         status.textContent = "Sorry, that didn't send. Please try again, or email us directly.";
-        if (/activat/i.test(err.message)) {
-          status.textContent = 'This form is waiting for activation. Check caitlin.chung08@gmail.com (and spam) for an email from FormSubmit and click the activation link.';
-        }
         if (window.console) console.warn('Contact form error:', err.message);
       })
       .finally(function () { submit.disabled = false; });
