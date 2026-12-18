@@ -139,6 +139,7 @@
   .hero .wrap { display: grid; gap: 2.75rem; grid-template-columns: 1fr; align-items: center; }
   @media (min-width: 58rem) { .hero .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
   .hero .lede { margin-top: 1.4rem; font-size: 1.2rem; color: var(--muted); }
+  .hero-art { display: block; width: 100%; height: auto; }
   .hero .actions { margin-top: 1.9rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   /* Sections */
@@ -283,10 +284,8 @@
           <a class="btn quiet" href="#tutors">Meet Seth and Caitlin</a>
         </div>
       </div>
-      <div class="slot wide">
-        <img src="images/seth-and-caitlin.jpg" alt="Seth and Caitlin, the tutors at Sandcastle Tutoring" onerror="this.remove()">
-        <span class="todo">Photo of Seth and Caitlin together<br>Save as images/seth-and-caitlin.jpg</span>
-      </div>
+      <img class="hero-art" src="images/seth-and-caitlin.jpg" width="1400" height="973" alt="A watercolour illustration of Seth and Caitlin, the tutors at Sandcastle Tutoring">
+
     </div>
   </section>
 
