@@ -164,6 +164,28 @@
   .subjects dt { font-family: var(--serif); font-size: 1.3rem; }
   .subjects dd { margin: 0; color: var(--muted); }
 
+  /* Study skills workshops */
+  .eyebrow { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sea); margin-bottom: 0.6rem; }
+  .workshop-main { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .workshop-main { grid-template-columns: 1fr 1fr; } }
+  .workshop-main .slot { min-height: 16rem; }
+  .learn { background: #fff; border-radius: 8px; padding: clamp(1.25rem, 3vw, 2rem); }
+  .learn h3 { font-size: 1.35rem; }
+  .learn ol { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; counter-reset: learn; }
+  .learn li { counter-increment: learn; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start; }
+  .learn li::before {
+    content: counter(learn);
+    display: grid; place-items: center;
+    width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    background: var(--sea); color: #fff; font-weight: 700;
+  }
+  .facts { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem; }
+  @media (min-width: 44rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  .facts div { background: #fff; border-radius: 8px; padding: 1.25rem 1.4rem; border-top: 5px solid var(--sand); }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+  .facts span { display: block; margin-top: 0.4rem; color: var(--muted); }
+  .workshop-note { margin-top: 1.5rem; }
+
   /* How we work */
   .how { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 2rem; }
   @media (min-width: 52rem) { .how { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
@@ -191,6 +213,46 @@
   .contact .actions { margin-top: 1.7rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .contact .direct { margin-top: 1.4rem; }
   footer { margin-top: clamp(2.5rem, 6vw, 4rem); padding-block: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 0.95rem; color: #bcd2d9; }
+  /* Floating contact button and pop-up form */
+  .contact-fab {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+    box-shadow: 0 6px 20px rgba(13, 43, 54, 0.25);
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .contact-dialog {
+    width: min(100% - 2rem, 32rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 0; border: 0; border-radius: 10px;
+    color: var(--ink); background: var(--bg);
+    box-shadow: 0 20px 60px rgba(13, 43, 54, 0.35);
+  }
+  .contact-dialog::backdrop { background: rgba(13, 43, 54, 0.55); }
+  .contact-dialog .inner { padding: clamp(1.25rem, 4vw, 2rem); }
+  .contact-dialog .top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .contact-dialog h2 { font-size: 1.8rem; }
+  .contact-dialog .close {
+    flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    border: 0; background: var(--sky); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  .contact-dialog .close:hover { background: var(--rule); }
+  .contact-dialog form { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .contact-dialog label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
+  .contact-dialog .optional { font-weight: 400; color: var(--muted); }
+  .contact-dialog input, .contact-dialog textarea {
+    font: inherit; font-weight: 400; color: var(--ink); background: #fff;
+    padding: 0.65rem 0.8rem; border: 1.5px solid var(--rule); border-radius: 6px; width: 100%;
+  }
+  .contact-dialog input:focus, .contact-dialog textarea:focus { outline: 3px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
+  .contact-dialog textarea { min-height: 7rem; resize: vertical; }
+  .contact-dialog .two { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 30rem) { .contact-dialog .two { grid-template-columns: 1fr 1fr; } }
+  .contact-dialog .honey { position: absolute; left: -9999px; }
+  .contact-dialog button[type="submit"] { font: inherit; font-weight: 700; cursor: pointer; justify-self: start; }
+  .contact-dialog button[disabled] { opacity: 0.6; cursor: wait; }
+  .form-status { min-height: 1.5em; font-weight: 600; }
+  .form-status.error { color: #a12b1f; }
+  .form-done { margin-top: 1.25rem; }
+  .form-done p + p { margin-top: 0.6rem; color: var(--muted); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; }
 </style>
 </head>
@@ -202,6 +264,7 @@
     <nav aria-label="Main">
       <a href="#tutors">Tutors</a>
       <a href="#subjects">Subjects</a>
+      <a href="#workshops">Workshops</a>
       <a href="#testimonials">Testimonials</a>
       <a class="btn" href="#enquire">Enquire</a>
     </nav>
@@ -236,33 +299,31 @@
         <article class="tutor">
           <div class="slot portrait">
             <img src="images/seth.jpg" alt="Seth, tutor at Sandcastle Tutoring" onerror="this.remove()">
-            <span class="todo">Photo of Seth<br>Save as images/seth.jpg</span>
+            <span>Photo of Seth<br>Save as images/seth.jpg</span>
           </div>
           <h3>Seth</h3>
-          <p class="teaches"><span class="todo">Favourite Subject: English Extension 1</span></p>
-          <p class="bio"><span class="todo">Seth has 3 years of primary and high school tutoring, he is passionate about English and is working toward certification as a personal trainer.</span></p>
-          <div class="atar"><span class="label">ATAR</span><span class="num todo">95.80</span></div>
+          <p class="teaches">Favourite Subject: English Extension 1</p>
+          <p class="bio">Seth has 3 years of primary and high school tutoring, he is passionate about English and is working toward certification as a personal trainer.</p>
+          <div class="atar"><span class="label">ATAR</span><span class="num">95.80</span></div>
           <div class="slot results">
             <img src="images/seth-results.jpg" alt="Seth's HSC results" onerror="this.remove()">
-            <span class="todo">Image of Seth's results<br>Save as images/seth-results.jpg</span>
+            <span>Image of Seth's results<br>Save as images/seth-results.jpg</span>
           </div>
-          <p class="caption"><span class="todo">TODO: caption, for example HSC results 2025</span></p>
         </article>
 
         <article class="tutor">
           <div class="slot portrait">
             <img src="images/caitlin.jpg" alt="Caitlin, tutor at Sandcastle Tutoring" onerror="this.remove()">
-            <span class="todo">Photo of Caitlin<br>Save as images/caitlin.jpg</span>
+            <span>Photo of Caitlin<br>Save as images/caitlin.jpg</span>
           </div>
           <h3>Caitlin</h3>
-          <p class="teaches"><span class="todo">Favourite Subject: Mathematics Extension 1</span></p>
-          <p class="bio"><span class="todo">Caitlin is also an experienced high school tutor who enjoys maths and problem solving, and learning for the sake of learning.</span></p>
-          <div class="atar"><span class="label">ATAR</span><span class="num todo">99.50</span></div>
+          <p class="teaches">Favourite Subject: Mathematics Extension 1</p>
+          <p class="bio">Caitlin is also an experienced high school tutor who enjoys maths and problem solving, and learning for the sake of learning.</p>
+          <div class="atar"><span class="label">ATAR</span><span class="num">99.50</span></div>
           <div class="slot results">
             <img src="images/caitlin-results.jpg" alt="Caitlin's HSC results" onerror="this.remove()">
-            <span class="todo">Image of Caitlin's results<br>Save as images/caitlin-results.jpg</span>
+            <span>Image of Caitlin's results<br>Save as images/caitlin-results.jpg</span>
           </div>
-          <p class="caption"><span class="todo">TODO: caption, for example HSC results 2025</span></p>
         </article>
       </div>
     </div>
@@ -282,7 +343,39 @@
     </div>
   </section>
 
-  <section class="block tint" id="how">
+  <section class="block tint" id="workshops">
+    <div class="wrap">
+      <p class="eyebrow">Years 11 and 12</p>
+      <h2>Study skills workshops</h2>
+      <p class="intro measure">Knowing the content is only half of it. In a workshop we show you how to study: how to plan, take notes, revise and use your time well. Then we put it to work on your own subjects and content. Book one-on-one, or bring a group of friends.</p>
+
+      <div class="workshop-main">
+        <div class="learn">
+          <h3>What you'll learn</h3>
+          <ol>
+            <li>What to actually do in a study session</li>
+            <li>Planning your time across term, tests and exams</li>
+            <li>Notes, memory and revision techniques</li>
+            <li>Using AI responsibly to support your learning</li>
+          </ol>
+        </div>
+        <div class="slot">
+          <img src="images/workshop.jpg" alt="A study skills workshop with Sandcastle Tutoring" onerror="this.remove()">
+          <span>Workshop photo<br>Save as images/workshop.jpg</span>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div><strong>$60</strong><span>per student, or $50 each for two or more from the same family</span></div>
+        <div><strong>1.5 hours</strong><span>online, or in person on Sydney's North Shore</span></div>
+        <div><strong>1-on-1</strong><span>or in a small group with friends</span></div>
+      </div>
+
+      <p class="workshop-note measure">The workshops are built on the study system Caitlin developed for herself, which took her to the top 5 to 10 of her cohort in every subject.</p>
+    </div>
+  </section>
+
+  <section class="block" id="how">
     <div class="wrap">
       <h2>How we work</h2>
       <div class="how">
@@ -303,7 +396,7 @@
     </div>
   </section>
 
-  <section class="block" id="testimonials">
+  <section class="block tint" id="testimonials">
     <div class="wrap">
       <h2>What students and parents say</h2>
       <div class="quotes">
@@ -342,6 +435,102 @@
   </section>
 
 </main>
+
+<button class="btn contact-fab" type="button" data-open-contact aria-haspopup="dialog">Contact us</button>
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+  <div class="inner">
+    <div class="top">
+      <h2 id="contact-title">Get in touch</h2>
+      <button class="close" type="button" data-close-contact aria-label="Close">&times;</button>
+    </div>
+    <p class="intro">Tell us about the student and we'll get back to you, usually within a day.</p>
+
+    <form id="contact-form" action="https://formsubmit.co/caitlin.chung08@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry from the Sandcastle Tutoring website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="two">
+        <label>Your name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+      </div>
+      <div class="two">
+        <label>Phone <span class="optional">(optional)</span>
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label>Year level <span class="optional">(optional)</span>
+          <input type="text" name="year_level" placeholder="e.g. Year 11">
+        </label>
+      </div>
+      <label>Message
+        <textarea name="message" required placeholder="Subjects, tutoring or a workshop, your suburb, and when suits you"></textarea>
+      </label>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+
+    <div class="form-done" hidden>
+      <p><strong>Thanks, your message is on its way.</strong></p>
+      <p>We'll reply to the email address you gave us.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.getElementById('contact-dialog');
+  var form = document.getElementById('contact-form');
+  var done = dialog.querySelector('.form-done');
+  var status = form.querySelector('.form-status');
+  var submit = form.querySelector('button[type="submit"]');
+
+  // Without <dialog> support the button just jumps to the enquiry section.
+  if (typeof dialog.showModal !== 'function') {
+    document.querySelectorAll('[data-open-contact]').forEach(function (b) {
+      b.addEventListener('click', function () { location.hash = 'enquire'; });
+    });
+    return;
+  }
+
+  document.querySelectorAll('[data-open-contact]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      form.hidden = false; done.hidden = true;
+      status.textContent = ''; status.classList.remove('error');
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('[data-close-contact]').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submit.disabled = true;
+    status.classList.remove('error');
+    status.textContent = 'Sending...';
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'failed'); }); })
+      .then(function () {
+        form.reset();
+        form.hidden = true; done.hidden = false;
+        status.textContent = '';
+      })
+      .catch(function () {
+        status.classList.add('error');
+        status.textContent = "Sorry, that didn't send. Please try again, or email us directly.";
+      })
+      .finally(function () { submit.disabled = false; });
+  });
+})();
+</script>
 
 </body>
 </html>
