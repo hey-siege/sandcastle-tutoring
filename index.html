@@ -134,7 +134,7 @@
   .slot:has(img) { border-color: transparent; }
   .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .slot.wide { aspect-ratio: 4 / 3; }
-  .slot.portrait { aspect-ratio: 4 / 3; }
+  .slot.portrait { aspect-ratio: 3 / 4; max-width: 20rem; }
   .slot.results { aspect-ratio: 16 / 9; }
   .slot.results:has(img) { aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; background: transparent; }
   .slot.results:has(img) img { position: static; height: auto; }
@@ -154,15 +154,27 @@
 
   /* Tutors */
   .tutors { display: grid; gap: 2.5rem; grid-template-columns: 1fr; margin-top: 2.25rem; }
-  @media (min-width: 52rem) { .tutors { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+  @media (min-width: 52rem) { .tutors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; } }
+  /* Each tutor spans two shared rows: intro (top-aligned) and atar + note (bottom-aligned),
+     so both cards' bottoms line up however long the bio is. */
+  .tutor { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 1.4rem; }
+  .tutor-top { align-self: start; }
+  .tutor-bottom { align-self: end; }
+  .tutor .atar { margin: 0 0 0.9rem; }
+  /* Give both notes the same box so the ATAR rows line up exactly */
+  .tutor .slot.results:has(img) { aspect-ratio: 1400 / 958; }
+  /* The two note files differ by under 2% in shape; fill stretches each painting edge to edge so both line up exactly */
+  .tutor .slot.results:has(img) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
   .tutor h3 { margin-top: 1.25rem; }
   .tutor .teaches { margin-top: 0.4rem; font-weight: 600; }
   .tutor .bio { margin-top: 0.7rem; color: var(--muted); }
   .atar { margin-top: 1.4rem; display: flex; align-items: baseline; gap: 0.9rem; }
   .atar .label { font-weight: 700; }
   .atar .num { font-family: var(--serif); font-size: 2.8rem; line-height: 1; padding-inline: 0.2em; border-bottom: 6px solid var(--sand); }
-  .tutor .results { margin-top: 0.9rem; }
+  .tutor .results { overflow: visible; }
   .tutor .caption { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+  /* Dark blue frame around the tutor photos */
+  .tutor .slot.portrait:has(img) { border: 3px solid var(--sea-dark); border-radius: 10px; }
 
   /* Subjects */
   .subject-group { margin-top: 3.25rem; }
@@ -212,9 +224,8 @@
 
   /* Study skills workshops */
   .eyebrow { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sea); margin-bottom: 0.6rem; }
-  .workshop-main { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr; }
-  @media (min-width: 52rem) { .workshop-main { grid-template-columns: 1fr 1fr; } }
-  .workshop-main .slot { min-height: 16rem; }
+  .workshop-main { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 52rem) { .workshop-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
   .learn { background: #fff; border-radius: 8px; padding: clamp(1.25rem, 3vw, 2rem); }
   .learn h3 { font-size: 1.35rem; }
   .learn ol { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; counter-reset: learn; }
@@ -225,7 +236,7 @@
     width: 2.1rem; height: 2.1rem; border-radius: 50%;
     background: var(--sea); color: #fff; font-weight: 700;
   }
-  .facts { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1rem; }
+  .facts { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 2.5rem; }
   @media (min-width: 44rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
   .facts div { background: #fff; border-radius: 8px; padding: 1.25rem 1.4rem; border-top: 5px solid var(--sand); }
   .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; }
@@ -239,6 +250,9 @@
   .how h3 { font-size: 1.35rem; }
   .how p { margin-top: 0.5rem; color: var(--muted); }
   .how-note { margin-top: 1.5rem; }
+  #how { padding-bottom: clamp(1.5rem, 3vw, 2rem); }
+  #how .how + h2 { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  #how .how-note + h3 { margin-top: 2rem; }
 
   /* Testimonials */
   .quotes { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 2rem; }
@@ -311,7 +325,8 @@
       <a href="#tutors">Tutors</a>
       <a href="#subjects">Subjects</a>
       <a href="#workshops">Workshops</a>
-      <a href="#testimonials">Testimonials</a>
+      <a href="#how">How it works</a>
+      <!-- <a href="#testimonials">Testimonials</a> -->
       <a class="btn" href="#enquire">Enquire</a>
     </nav>
   </div>
@@ -341,6 +356,7 @@
 
       <div class="tutors">
         <article class="tutor">
+          <div class="tutor-top">
           <div class="slot portrait">
             <img src="images/seth.jpg" alt="Seth, tutor at Sandcastle Tutoring" onerror="this.remove()">
             <span>Photo of Seth<br>Save as images/seth.jpg</span>
@@ -348,25 +364,32 @@
           <h3>Seth</h3>
           <p class="teaches">Favourite Subject: English Extension 1</p>
           <p class="bio">Seth has 3 years of primary and high school tutoring, he is passionate about English and is working toward certification as a personal trainer.</p>
+          </div>
+          <div class="tutor-bottom">
           <div class="atar"><span class="label">ATAR</span><span class="num">95.80</span></div>
-          <div class="slot results">
-            <img src="images/seth-results.jpg" alt="Seth's HSC results" onerror="this.remove()">
-            <span>Image of Seth's results<br>Save as images/seth-results.jpg</span>
+          <div class="slot results note-seth">
+            <img src="images/seth-note.webp" width="1400" height="971" alt="A handwritten note from Seth: Hello, my name is Seth. I enjoy reading, taking photos and writing. When studying, I enjoy optimising my workflow and finding new ways to enjoy study. I strongly believe that every student learns differently, and productivity is about harnessing personal strengths." onerror="this.remove()">
+            <span>Seth's note<br>Save as images/seth-note.webp</span>
+          </div>
           </div>
         </article>
 
         <article class="tutor">
+          <div class="tutor-top">
           <div class="slot portrait">
             <img src="images/caitlin.jpg" alt="Caitlin, tutor at Sandcastle Tutoring" onerror="this.remove()">
             <span>Photo of Caitlin<br>Save as images/caitlin.jpg</span>
           </div>
           <h3>Caitlin</h3>
           <p class="teaches">Favourite Subject: Mathematics Extension 1</p>
-          <p class="bio">Caitlin is also an experienced high school tutor who enjoys maths and problem solving, and learning for the sake of learning.</p>
+          <p class="bio">Caitlin is also an experienced high school tutor who enjoys maths and problem solving, and loves to learn for the sake of learning.</p>
+          </div>
+          <div class="tutor-bottom">
           <div class="atar"><span class="label">ATAR</span><span class="num">99.50</span></div>
           <div class="slot results">
-            <img src="images/caitlin-note.webp" width="1400" height="964" alt="A handwritten note from Caitlin: Hi, I'm Caitlin! I love all things craft: crochet, knitting, sewing. I also spend lots of time playing music, coding and reading, and I've had to manage my time across these hobbies without compromising on study. I enjoy learning new things, and want to help students achieve both academic and fulfilling goals." onerror="this.remove()">
+            <img src="images/caitlin-note.webp" width="1400" height="946" alt="A handwritten note from Caitlin: Hi, I'm Caitlin! I love all things craft: crochet, knitting, sewing. I also spend lots of time playing music, coding and reading, and I've had to manage my time across these hobbies without compromising on study. I enjoy learning new things, and want to help students achieve both academic and fulfilling goals." onerror="this.remove()">
             <span>Caitlin's note<br>Save as images/caitlin-note.webp</span>
+          </div>
           </div>
         </article>
       </div>
@@ -454,10 +477,11 @@
 
   <section class="block tint" id="workshops">
     <div class="wrap">
-      <h2>Study skills workshops</h2>
-      <p class="intro measure">Knowing the content is only part of it. In a workshop we show you proven methods for how to study, and how to do it efficiently: how to plan, take notes, revise, use your time well, and apply it to your own subjects and content. Workshops are available in person or online.</p>
-
       <div class="workshop-main">
+        <div>
+          <h2>Study skills workshops</h2>
+          <p class="intro measure">Knowing content is only part of the mark of successful student. Our workshops show you simple and effective methods for how to study, and how to do it efficiently: how to plan, take notes, revise, use your time well, and apply it to your own subjects and content. Thus, providing a sustainable framework for learning, growth, development and academic achievment.</p>
+        </div>
         <div class="learn">
           <h3>What you'll learn</h3>
           <ol>
@@ -466,10 +490,6 @@
             <li>Notes, memory and revision techniques</li>
             <li>Using AI effectively to support your learning</li>
           </ol>
-        </div>
-        <div class="slot">
-          <img src="images/workshop.jpg" alt="A study skills workshop with Sandcastle Tutoring" onerror="this.remove()">
-          <span>Workshop photo<br>Save as images/workshop.jpg</span>
         </div>
       </div>
 
@@ -485,6 +505,9 @@
   <section class="block" id="how">
     <div class="wrap">
       <h2>How we work</h2>
+      <p class="how-note">
+        We function upon the ground of each student's individual needs and preferences to ensure that they are allowed to explore in their own self-imposed confines of comfort. This allows a more personal and intuitive progression, where learning is coming from us rather than at us.</p>
+
       <div class="how">
         <div>
           <h3>One tutor, every session</h3>
@@ -499,10 +522,17 @@
           <p>We tutor across Sydney's North Shore and the Hills District. Please contact us to arrange the most convenient location for you.</p>
         </div>
       </div>
-      <p class="how-note"><span class="todo">TODO: add whether sessions are in person, online or both, how long a session runs, and your price or "ask for a quote".</span></p>
+
+      <h2>Pricing</h2>
+      <p class="how-note"><span class="">Our pricing is extremely flexible, suited to your needs and preferences to establish an engaging and productive work environment for your learning. Give us a call to discuss our options regarding location, online/in person, individual/group, session duration and session frequency.</span></p>
+      
+      <h3>Consultation session</h3>
+      <p class="how-note"><span class="">A consultation is recommended to discuss your needs and preferences, and to establish a plan for your learning. This first session is an opportunity for us to get to know you and for you to get to know us, and to ensure that we are the right fit for each other.</span></p>
+
+
     </div>
   </section>
-
+<!-- 
   <section class="block tint" id="testimonials">
     <div class="wrap">
       <h2>What students and parents say</h2>
@@ -521,12 +551,12 @@
         </figure>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="contact" id="enquire">
     <div class="wrap">
-      <h2>Tell us about the student</h2>
-      <p class="measure" style="margin-top:0.75rem">Send through the year level, the subjects and your suburb. We'll reply with the tutor who suits best and some available times.</p>
+      <h2>Questions? Get in touch!</h2>
+      <p class="measure" style="margin-top:0.75rem">Send through your details, and we'll reply via email to organise a time to call and confirm details.</p>
       <div class="actions">
         <a class="btn sand" href="mailto:TODO-your-email@example.com?subject=Tutoring%20enquiry">Email us</a>
         <button class="btn outline-light" type="button" data-open-contact aria-haspopup="dialog">Contact us</button>
@@ -534,8 +564,6 @@
     </div>
     <footer>
       <div class="wrap">
-        <span>Sandcastle Tutoring, Sydney North Shore and Hills</span>
-        <span>&copy; 2026 Sandcastle Tutoring</span>
       </div>
     </footer>
   </section>
