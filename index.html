@@ -6,6 +6,11 @@
 <title>Sandcastle Tutoring | One-on-one high school tutoring, Sydney North Shore and Hills</title>
 <meta name="description" content="One-on-one tutoring for Years 7 to 12 in English, Maths, Chemistry, Physics and Software Engineering. Run by Seth and Caitlin across Sydney's North Shore and Hills.">
 <meta name="theme-color" content="#fafcfc">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:title" content="Sandcastle Tutoring">
 <meta property="og:description" content="One-on-one high school tutoring with Seth and Caitlin, across Sydney's North Shore and Hills.">
 <meta property="og:type" content="website">
@@ -110,8 +115,9 @@
   /* Header */
   header { padding-block: 1.25rem; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  @media (max-width: 24rem) { .brand { font-size: 1.15rem; } }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand img { width: 3.3rem; height: 3.3rem; flex: none; }
+  @media (max-width: 24rem) { .brand { font-size: 1.15rem; gap: 0.45rem; } .brand img { width: 2.85rem; height: 2.85rem; } }
   header nav { display: flex; gap: 1.6rem; align-items: center; }
   header nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; }
   header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -320,7 +326,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Sandcastle Tutoring</a>
+    <a class="brand" href="#top"><img src="assets/icons/logo-128.png" width="128" height="128" alt="">Sandcastle Tutoring</a>
     <nav aria-label="Main">
       <a href="#tutors">Tutors</a>
       <a href="#subjects">Subjects</a>
